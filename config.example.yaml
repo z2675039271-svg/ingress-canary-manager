@@ -1,0 +1,37 @@
+cluster:
+  context: ""
+  namespace: "default"
+  kubeconfig_path: ""
+
+ingress:
+  controller: "nginx"
+  class_name: "nginx"
+  annotations_prefix: "nginx.ingress.kubernetes.io"
+
+canary:
+  default_weight_step: 10
+  auto_promote: false
+  analysis_threshold: 3
+  rollback_on_failure: true
+  health_check_path: "/healthz"
+  health_check_timeout: 30
+
+flagger:
+  enabled: true
+  metric_provider: "prometheus"
+  prometheus_url: "http://prometheus:9090"
+  webhook_url: "http://flagger-loadtester"
+  analysis_interval: "1m"
+
+argo:
+  enabled: false
+  metric_provider: "prometheus"
+  prometheus_url: "http://prometheus:9090"
+
+dashboard:
+  host: "0.0.0.0"
+  port: 8501
+  theme: "light"
+
+logging:
+  level: "INFO"

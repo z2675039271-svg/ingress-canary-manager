@@ -1,0 +1,45 @@
+replicaCount: 1
+
+image:
+  repository: ingress-canary-manager
+  tag: latest
+  pullPolicy: IfNotPresent
+
+controller:
+  enabled: true
+  namespace: icm-system
+
+cluster:
+  context: ""
+  namespace: default
+
+ingress:
+  controller: nginx
+  className: nginx
+
+canary:
+  defaultWeightStep: 10
+  autoPromote: false
+  analysisThreshold: 3
+  rollbackOnFailure: true
+
+flagger:
+  enabled: true
+  prometheusUrl: http://prometheus:9090
+  webhookUrl: http://flagger-loadtester
+
+service:
+  type: ClusterIP
+  port: 80
+
+resources:
+  limits:
+    cpu: 100m
+    memory: 128Mi
+  requests:
+    cpu: 50m
+    memory: 64Mi
+
+rbac:
+  create: true
+  clusterRole: true

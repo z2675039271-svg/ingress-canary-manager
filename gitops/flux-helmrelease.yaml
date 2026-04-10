@@ -1,0 +1,21 @@
+apiVersion: helm.toolkit.fluxcd.io/v2beta1
+kind: HelmRelease
+metadata:
+  name: ingress-canary-manager
+  namespace: icm-system
+spec:
+  interval: 5m
+  chart:
+    spec:
+      chart: ./helm
+      sourceRef:
+        kind: GitRepository
+        name: icm-repo
+  values:
+    replicaCount: 1
+    cluster:
+      namespace: default
+    ingress:
+      controller: nginx
+    flagger:
+      enabled: true

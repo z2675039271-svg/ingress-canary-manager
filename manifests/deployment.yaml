@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: icm-controller
+  namespace: icm-system
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: icm-controller
+  template:
+    metadata:
+      labels:
+        app: icm-controller
+    spec:
+      serviceAccountName: icm-controller
+      containers:
+        - name: icm
+          image: ingress-canary-manager:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: ICM_NAMESPACE
+              value: "default"
+          resources:
+            limits:
+              cpu: "100m"
+              memory: "128Mi"
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
